@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fep_manic's tic-tac-toe</title>
+  <link rel="stylesheet" href="online.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="server-screen" class="screen">
+      <div class="card">
+        <h1>Online Multiplayer</h1>
+        <p class="subtitle">Create or join a server room</p>
+        <div class="actions">
+          <button id="create-server-btn" class="primary">Create server</button>
+          <button id="join-server-btn" class="secondary">Join server</button>
+        </div>
+        <div id="join-wrap" class="join-wrap hidden">
+          <input id="join-code-input" maxlength="6" placeholder="Enter 6-digit code" />
+          <button id="join-enter-btn" class="primary">Enter</button>
+        </div>
+        <button id="back-to-menu-btn" class="ghost">Back to menu</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <section class="scoreboard" aria-label="Match score">
+        <div class="score-card">
+          <p id="score-p1-name" class="score-name">Player 1</p>
+          <p id="score-p1-wins" class="score-wins">0</p>
+        </div>
+        <div class="score-divider">x</div>
+        <div class="score-card">
+          <p id="score-p2-name" class="score-name">Player 2</p>
+          <p id="score-p2-wins" class="score-wins">0</p>
+        </div>
+      </section>
+
+      <div class="card">
+        <h2>Tic-Tac-Toe Online</h2>
+        <p id="status" class="status">Waiting...</p>
+        <section id="board" class="board" aria-label="Tic tac toe board">
+          <button class="cell" data-index="0" aria-label="Cell 1"></button>
+          <button class="cell" data-index="1" aria-label="Cell 2"></button>
+          <button class="cell" data-index="2" aria-label="Cell 3"></button>
+          <button class="cell" data-index="3" aria-label="Cell 4"></button>
+          <button class="cell" data-index="4" aria-label="Cell 5"></button>
+          <button class="cell" data-index="5" aria-label="Cell 6"></button>
+          <button class="cell" data-index="6" aria-label="Cell 7"></button>
+          <button class="cell" data-index="7" aria-label="Cell 8"></button>
+          <button class="cell" data-index="8" aria-label="Cell 9"></button>
+        </section>
+        <button id="new-round-btn" class="primary">New round</button>
+      </div>
+      <button id="leave-room-btn" class="danger">Leave room</button>
+    </section>
+  </main>
+
+  <div id="create-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Server created</h3>
+      <p>Share this code:</p>
+      <p id="server-code" class="code">------</p>
+      <div class="actions">
+        <button id="copy-code-btn" class="primary">Copy</button>
+        <button id="create-back-btn" class="ghost">Back</button>
+      </div>
+      <p id="create-info" class="small">Waiting for second player...</p>
+    </div>
+  </div>
+
+  <div id="name-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Set your name</h3>
+      <input id="name-input" maxlength="12" placeholder="Type your name" />
+      <button id="name-save-btn" class="primary">Save</button>
+      <p id="name-info" class="small"></p>
+    </div>
+  </div>
+
+  <script src="online.js"></script>
+</body>
+</html>

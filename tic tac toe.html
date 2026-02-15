@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fep_manic's tic-tac-toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="menu-screen" class="screen menu-screen">
+      <h1 class="menu-title"><span>⬜</span> Tic tac toe <span>⚪</span></h1>
+      <div class="menu-main-actions">
+        <button id="play-btn" class="play-btn">Play local</button>
+        <button id="play-online-btn" class="play-online-btn">Play online</button>
+      </div>
+      <button id="config-btn" class="config-btn">Configurations</button>
+      <button id="credits-btn" class="credits-btn">Credits</button>
+      <button id="exit-btn" class="exit-btn">Exit</button>
+
+      <div id="play-mode-modal" class="menu-modal hidden">
+        <div class="menu-card">
+          <button id="vs-friend-btn" class="menu-option-btn">vs friend</button>
+          <button id="vs-ai-btn" class="menu-option-btn">vs AI</button>
+          <button id="play-mode-back-btn" class="menu-option-back-btn">Back</button>
+        </div>
+      </div>
+
+      <div id="ai-difficulty-modal" class="menu-modal hidden">
+        <div class="menu-card">
+          <button id="ai-easy-btn" class="menu-option-btn">Easy</button>
+          <button id="ai-medium-btn" class="menu-option-btn">Medium</button>
+          <button id="ai-hard-btn" class="menu-option-btn">Hard</button>
+          <button id="ai-difficulty-back-btn" class="menu-option-back-btn">Back</button>
+        </div>
+      </div>
+
+      <div id="exit-modal" class="exit-modal hidden">
+        <div class="exit-card">
+          <p>are you sure you want to exit?</p>
+          <div class="exit-actions">
+            <button id="exit-yes-btn" class="exit-yes-btn">Yes</button>
+            <button id="exit-no-btn" class="exit-no-btn">No</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="config-screen" class="screen hidden">
+      <div class="config-wrap">
+        <h2>Configurations</h2>
+
+        <div class="config-item">
+          <span>Music</span>
+          <button id="music-toggle" class="music-toggle">On</button>
+        </div>
+
+        <div class="config-item config-slider-row">
+          <span>Music Intensity</span>
+          <div class="slider-wrap">
+            <span class="slider-side">-</span>
+            <input id="music-intensity" type="range" min="0" max="100" value="60" />
+            <span class="slider-side">+</span>
+          </div>
+        </div>
+
+        <div class="config-item name-row">
+          <button id="edit-p1" class="name-btn">Player 1</button>
+          <button id="edit-p2" class="name-btn">Player 2</button>
+        </div>
+
+        <input id="name-input" class="name-input hidden" maxlength="10" placeholder="Type name and press Enter" />
+        <p id="name-help" class="name-help hidden">Press Enter to save (max 10)</p>
+
+        <button id="config-back-btn" class="back-btn">Back</button>
+      </div>
+    </section>
+
+    <section id="credits-screen" class="screen hidden">
+      <div class="config-wrap">
+        <h2>Credits</h2>
+        <p class="credits-line">Programmer:Codex</p>
+        <p class="credits-line">designer:Codex</p>
+        <p class="credits-line">Producer:fep_maniac</p>
+        <button id="credits-back-btn" class="back-btn">Back</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <section id="scoreboard" class="scoreboard" aria-label="Match score">
+        <div class="score-card">
+          <p id="score-p1-name" class="score-name">Player 1</p>
+          <p id="score-p1-wins" class="score-wins">0</p>
+        </div>
+        <div class="score-divider">x</div>
+        <div class="score-card">
+          <p id="score-p2-name" class="score-name">Player 2</p>
+          <p id="score-p2-wins" class="score-wins">0</p>
+        </div>
+      </section>
+
+      <div class="game-wrap">
+        <h1>Tic-Tac-Toe</h1>
+        <p id="status" class="status">Player 1 turn</p>
+
+        <section id="board" class="board" aria-label="Tic tac toe board">
+          <button class="cell" data-index="0" aria-label="Cell 1"></button>
+          <button class="cell" data-index="1" aria-label="Cell 2"></button>
+          <button class="cell" data-index="2" aria-label="Cell 3"></button>
+          <button class="cell" data-index="3" aria-label="Cell 4"></button>
+          <button class="cell" data-index="4" aria-label="Cell 5"></button>
+          <button class="cell" data-index="5" aria-label="Cell 6"></button>
+          <button class="cell" data-index="6" aria-label="Cell 7"></button>
+          <button class="cell" data-index="7" aria-label="Cell 8"></button>
+          <button class="cell" data-index="8" aria-label="Cell 9"></button>
+          <div id="win-line" class="win-line" aria-hidden="true"></div>
+        </section>
+
+        <button id="reset" class="reset">New Game</button>
+      </div>
+
+      <button id="menu-btn" class="menu-btn">Return to menu</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+:root {
+  --bg: #f1efe9;
+  --panel: #fffdf7;
+  --text: #1e2b2f;
+  --line: #d9d3c5;
+  --accent: #2e8b57;
+  --secondary: #245fa8;
+  --danger: #c9473a;
+  --grid: #4b5960;
+  --p1: #176b87;
+  --p2: #b44527;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 15%, #fff6d7 0, transparent 35%),
+    radial-gradient(circle at 85% 20%, #d5f6e3 0, transparent 32%),
+    radial-gradient(circle at 25% 85%, #d8ecff 0, transparent 34%),
+    var(--bg);
+}
+
+.app {
+  width: 100%;
+}
+
+.screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+#game-screen {
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  width: min(92vw, 460px);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+}
+
+.subtitle {
+  margin: 0 0 0.9rem;
+  color: #41545d;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.primary {
+  background: var(--accent);
+}
+
+.secondary {
+  background: var(--secondary);
+}
+
+.ghost {
+  background: #666;
+}
+
+.danger {
+  background: var(--danger);
+}
+
+.join-wrap {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.join-wrap.hidden {
+  display: none;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #adb8be;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-size: 1rem;
+}
+
+.scoreboard {
+  width: min(92vw, 460px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.score-card {
+  background: #fffdf7;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+}
+
+.score-name {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.score-wins {
+  margin: 0.2rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.score-divider {
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.status {
+  margin: 0.35rem 0 1rem;
+  font-weight: 700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--grid);
+}
+
+.board.locked {
+  pointer-events: none;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+  font-size: clamp(2rem, 10vw, 3rem);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cell.player-1 {
+  color: var(--p1);
+}
+
+.cell.player-2 {
+  color: var(--p2);
+}
+
+#new-round-btn {
+  margin-top: 0.9rem;
+}
+
+#leave-room-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 24, 26, 0.28);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(88vw, 340px);
+  background: #fffdf7;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.code {
+  margin: 0.5rem 0 0.9rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.small {
+  margin: 0.7rem 0 0;
+  color: #4e5f66;
+}

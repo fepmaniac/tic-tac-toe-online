@@ -1,0 +1,13 @@
+{
+  "name": "fep_manic-tic-tac-toe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local and online tic-tac-toe",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
